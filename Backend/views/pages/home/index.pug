@@ -1,0 +1,194 @@
+extends ../../layouts/default.pug
+
+block main
+  div(class="flex h-[100dvh] w-full overflow-hidden bg-surface")
+    //- SideNavBar
+    nav(class="sidebar-bg border-r border-outline/10 h-full w-[280px] shrink-0 flex flex-col z-50 overflow-y-auto custom-scrollbar")
+      div(class="px-6 py-8")
+        div(class="flex items-center gap-3 mb-6")
+          div(class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary shadow-sm")
+            span(class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;") agriculture
+          div
+            h1(class="text-[18px] font-bold text-primary leading-tight") GreenAcre Farms
+            p(class="font-label-sm text-[11px] text-on-surface-variant") Fleet Operator v2.4
+        div(class="bg-surface-container-lowest border border-outline/10 rounded-xl p-4 mb-8 shadow-sm flex flex-col gap-3 relative overflow-hidden")
+          div(class="flex justify-between items-center")
+            span(class="font-label-sm text-label-sm text-on-surface-variant") Farm Status
+            span(class="flex items-center gap-1.5 bg-secondary-fixed/50 px-2 py-0.5 rounded-full text-[10px] font-semibold text-secondary")
+              span(class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse")
+              | Online
+          div(class="flex justify-between items-end border-t border-outline/5 pt-2")
+            div
+              span(class="text-xs text-on-surface-variant block mb-0.5") Temp
+              span(class="text-sm font-semibold text-primary") 24°C / Sunny
+            div(class="text-right")
+              span(class="text-xs text-on-surface-variant block mb-0.5") Cameras
+              span(class="text-sm font-semibold text-primary") 18 Active
+          div(class="flex items-center justify-between border-t border-outline/5 pt-2 mt-1")
+            span(class="text-xs text-on-surface-variant flex items-center gap-1")
+              span(class="material-symbols-outlined text-[14px]") health_and_safety
+              | Health
+            span(class="text-sm font-semibold text-primary") 98% Uptime
+      div(class="flex flex-col flex-1 px-4")
+        div(class="mb-8")
+          h2(class="px-4 text-[11px] font-bold text-on-surface-variant tracking-wider uppercase mb-3") Monitoring
+          div(class="flex flex-col gap-1")
+            a(class="group relative flex items-center gap-3 px-4 py-2.5 text-primary font-medium bg-surface-container-lowest rounded-xl shadow-sm border border-outline/5" href="#")
+              div(class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-primary rounded-r-full")
+              span(class="material-symbols-outlined text-[20px] font-light") visibility
+              span(class="text-sm") Live Detection
+            a(class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest/50 transition-colors duration-200 rounded-xl" href="#")
+              span(class="material-symbols-outlined text-[20px] font-light") videocam
+              span(class="text-sm") Cameras
+            a(class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest/50 transition-colors duration-200 rounded-xl" href="#")
+              span(class="material-symbols-outlined text-[20px] font-light") analytics
+              span(class="text-sm") Realtime Analysis
+        div(class="mb-10")
+          h2(class="px-4 text-[11px] font-bold text-on-surface-variant tracking-wider uppercase mb-3") Analytics
+          div(class="flex flex-col gap-1")
+            a(class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest/50 transition-colors duration-200 rounded-xl" href="#")
+              span(class="material-symbols-outlined text-[20px] font-light") bar_chart
+              span(class="text-sm") Weed Statistics
+            a(class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest/50 transition-colors duration-200 rounded-xl" href="#")
+              span(class="material-symbols-outlined text-[20px] font-light") history
+              span(class="text-sm") Detection History
+            a(class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest/50 transition-colors duration-200 rounded-xl" href="#")
+              span(class="material-symbols-outlined text-[20px] font-light") summarize
+              span(class="text-sm") Reports
+        div(class="mb-6")
+          h2(class="px-4 text-[11px] font-bold text-on-surface-variant tracking-wider uppercase mb-3") System
+          div(class="flex flex-col gap-1")
+            a(class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest/50 transition-colors duration-200 rounded-xl" href="#")
+              span(class="material-symbols-outlined text-[20px] font-light") sensors
+              span(class="text-sm") Devices
+            a(class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest/50 transition-colors duration-200 rounded-xl" href="#")
+              span(class="material-symbols-outlined text-[20px] font-light") psychology
+              span(class="text-sm") AI Models
+            a(class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-lowest/50 transition-colors duration-200 rounded-xl" href="#")
+              span(class="material-symbols-outlined text-[20px] font-light") settings
+              span(class="text-sm") Settings
+      div(class="px-6 py-6 mt-auto border-t border-outline/10 bg-surface-container-lowest/30")
+        button(type="button" class="w-full py-2.5 bg-primary text-on-primary text-sm font-medium rounded-xl hover:bg-primary-container hover:text-primary transition-all shadow-sm flex justify-center items-center gap-2")
+          span(class="material-symbols-outlined text-[18px]") add
+          | Deploy Node
+
+    //- Main column
+    div(class="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-surface")
+      header(class="bg-surface-bright/90 backdrop-blur-md shadow-sm sticky top-0 z-40 flex justify-between items-center h-16 px-gutter shrink-0")
+        div(class="flex items-center gap-4 min-w-0")
+          h2(class="font-headline-md text-headline-md font-black tracking-tight text-primary truncate") Smart Weed Detection
+        div(class="flex items-center gap-4 shrink-0")
+          span(class="font-label-sm text-label-sm text-secondary bg-secondary-fixed/50 px-3 py-1 rounded-full flex items-center gap-2")
+            span(class="w-2 h-2 rounded-full bg-secondary")
+            | System: Online
+          div(class="hidden sm:flex items-center gap-2 text-on-surface-variant")
+            button(type="button" class="p-2 hover:text-primary transition-colors hover:bg-surface-container-high rounded-full" aria-label="Notifications")
+              span(class="material-symbols-outlined") notifications
+            button(type="button" class="p-2 hover:text-primary transition-colors hover:bg-surface-container-high rounded-full" aria-label="Location")
+              span(class="material-symbols-outlined") location_on
+            button(type="button" class="p-2 hover:text-primary transition-colors hover:bg-surface-container-high rounded-full" aria-label="Schedule")
+              span(class="material-symbols-outlined") schedule
+          div(class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline/20 overflow-hidden ml-2 shrink-0")
+            img(class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMHh_g4Qmrbb6vza_AHVhr_5Ni10mu3ydwVKwAEXZuqPWRAthWUkz0FFW0UktsLi39yhhm1BbPfSnttvVWeG3qmPtzB5Fnr6Soi5nB88Ulo0KRkD83iE8yHMUJXsBh4GbQMRqYkM6NnJcsowyQZ48SdHUA7sndG9HRhCga8dg0BL0Cf5ziLdw0Z2lWki4lXAMfg0xxeUiPX8edwpvzLJ1x9kv1K_JpyQvCYICIqhR_qD802C0zfLHHVXKQIBtX8FRrbeBfmUivDd0b" alt="")
+
+      main(class="flex-1 overflow-y-auto p-gutter custom-scrollbar min-h-0")
+        div(class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter pb-8")
+          div(class="lg:col-span-8 flex flex-col gap-gutter")
+            div(class="glass-panel rounded-2xl overflow-hidden shadow-[0_4px_12px_rgba(45,71,57,0.05)] relative flex flex-col")
+              div(class="relative w-full aspect-video bg-black rounded-t-2xl overflow-hidden")
+                canvas#weedCanvas(class="absolute inset-0 w-full h-full object-contain z-10")
+                div#weedCanvasPlaceholder(class="absolute inset-0 z-20 flex items-center justify-center text-on-surface-variant text-sm px-4 text-center bg-black/40") Bam "Demo" hoac "Realtime" de bat dau...
+                div(class="absolute top-4 left-4 z-30 flex gap-3 pointer-events-none")
+                  span(class="overlay-glass text-on-primary font-label-sm text-label-sm px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm")
+                    span(class="w-2 h-2 rounded-full bg-[#ff5252] animate-pulse")
+                    | LIVE
+                  span(class="overlay-glass text-on-primary font-label-sm text-label-sm px-3 py-1.5 rounded-full shadow-sm")
+                    | Cap nhat:
+                    strong#statTime(class="ml-1 font-semibold") --
+              div(class="bg-surface-container-lowest p-4 flex flex-wrap justify-between items-center gap-3 border-t border-outline/10")
+                div(class="flex flex-wrap gap-3")
+                  button#btnStartDemo(type="button" class="px-5 py-2 bg-surface-container-high text-on-surface hover:bg-surface-variant transition-colors rounded-full font-label-md text-label-md flex items-center gap-2")
+                    span(class="material-symbols-outlined text-[18px]") smart_display
+                    | Demo
+                  button#btnStartRealtime(type="button" class="px-5 py-2 bg-primary text-on-primary hover:bg-primary-container transition-colors rounded-full font-label-md text-label-md shadow-[0_2px_8px_rgba(23,49,36,0.2)] flex items-center gap-2")
+                    span(class="material-symbols-outlined text-[18px]") videocam
+                    | Realtime
+                button#btnStopCamera(type="button" disabled class="px-5 py-2 border border-error/50 text-error hover:bg-error-container hover:border-error transition-colors rounded-full font-label-md text-label-md flex items-center gap-2 disabled:opacity-40 disabled:pointer-events-none")
+                  span(class="material-symbols-outlined text-[18px]") stop_circle
+                  | Dung
+
+            div(class="grid grid-cols-2 md:grid-cols-4 gap-4")
+              div(class="glass-panel p-5 rounded-2xl flex flex-col gap-1 shadow-[0_2px_8px_rgba(45,71,57,0.05)]")
+                span(class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1")
+                  span(class="material-symbols-outlined text-[16px]") visibility
+                  | Hien tai (cay)
+                span#statCurrent(class="text-headline-md font-headline-md text-primary tabular-nums") 0
+              div(class="glass-panel p-5 rounded-2xl flex flex-col gap-1 shadow-[0_2px_8px_rgba(45,71,57,0.05)]")
+                span(class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1")
+                  span(class="material-symbols-outlined text-[16px]") summarize
+                  | Tong (cay)
+                span#statTotal(class="text-headline-md font-headline-md text-primary tabular-nums") 0
+              div(class="glass-panel p-5 rounded-2xl flex flex-col gap-1 shadow-[0_2px_8px_rgba(45,71,57,0.05)]")
+                span(class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1")
+                  span(class="material-symbols-outlined text-[16px]") verified
+                  | Do chinh xac (giao dien)
+                span(class="text-headline-md font-headline-md text-secondary tabular-nums") 99.4%
+              div(class="glass-panel p-5 rounded-2xl flex flex-col gap-1 shadow-[0_2px_8px_rgba(45,71,57,0.05)]")
+                span(class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1")
+                  span(class="material-symbols-outlined text-[16px]") speed
+                  | Tre (giao dien)
+                span(class="text-headline-md font-headline-md text-primary tabular-nums") 24ms
+
+          div(class="lg:col-span-4 flex flex-col gap-gutter")
+            div(class="glass-panel p-5 rounded-2xl shadow-[0_2px_8px_rgba(45,71,57,0.05)] flex items-center justify-between bg-gradient-to-br from-surface-container-lowest to-surface-container-low")
+              div
+                h3(class="font-label-md text-label-md text-on-surface-variant mb-1") Field Conditions
+                div(class="flex items-center gap-4 flex-wrap")
+                  span(class="text-headline-lg font-headline-lg text-primary") 24°C
+                  span(class="text-sm text-on-surface-variant flex items-center gap-1")
+                    span(class="material-symbols-outlined text-[16px]") water_drop
+                    | 65% Hum
+              span(class="material-symbols-outlined text-[48px] text-secondary font-light") partly_cloudy_day
+            div(class="glass-panel p-5 rounded-2xl shadow-[0_2px_8px_rgba(45,71,57,0.05)] border-l-4 border-l-secondary")
+              div(class="flex justify-between items-center mb-2")
+                h3(class="font-label-md text-label-md text-on-surface-variant flex items-center gap-2")
+                  span(class="material-symbols-outlined text-[18px]") memory
+                  | AI Model Health
+                span(class="bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5 rounded-full font-label-sm text-[10px]") Optimized
+              div(class="w-full bg-surface-variant rounded-full h-2 mt-4")
+                div(class="bg-secondary h-2 rounded-full" style="width: 98%")
+              p(class="font-label-sm text-[11px] text-outline mt-2 text-right") Last updated: 2 mins ago
+            div(class="glass-panel p-5 rounded-2xl shadow-[0_2px_8px_rgba(45,71,57,0.05)] flex-1 min-h-[280px] flex flex-col")
+              h3(class="font-label-md text-label-md text-on-surface-variant mb-4 flex items-center gap-2")
+                span(class="material-symbols-outlined text-[18px]") trending_up
+                | Bieu do co dai
+              div(class="flex-1 min-h-[220px] relative")
+                canvas#weedChart(class="w-full h-full")
+
+          div(class="lg:col-span-12 glass-panel rounded-2xl shadow-[0_2px_8px_rgba(45,71,57,0.05)] overflow-hidden")
+            div(class="p-5 border-b border-outline/10 flex flex-wrap justify-between items-center gap-3 bg-surface-container-lowest")
+              h3(class="font-headline-md text-[18px] text-primary flex items-center gap-2")
+                span(class="material-symbols-outlined") list_alt
+                | Lich su gan day
+              div(class="flex flex-wrap gap-3 items-center")
+                div(class="relative")
+                  span(class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none") search
+                  input(class="pl-9 pr-4 py-2 bg-surface rounded-full border border-outline/20 focus:border-secondary focus:ring-1 focus:ring-secondary text-sm w-48 max-w-full" type="search" placeholder="Tim kiem..." disabled aria-disabled="true")
+                button(type="button" class="px-4 py-2 border border-outline/20 text-on-surface rounded-full font-label-md text-label-md flex items-center gap-2 opacity-50 cursor-not-allowed" disabled)
+                  span(class="material-symbols-outlined text-[18px]") download
+                  | CSV
+            div(class="overflow-x-auto")
+              table(class="w-full text-left border-collapse")
+                thead
+                  tr(class="bg-surface-container-lowest border-b border-outline/10 text-on-surface-variant font-label-sm text-label-sm")
+                    th(class="p-4 font-semibold") Thoi gian
+                    th(class="p-4 font-semibold") Hien tai
+                    th(class="p-4 font-semibold") Tong
+                    th(class="p-4 font-semibold") Do tin cay
+                    th(class="p-4 font-semibold") Nguon
+                tbody#weedTableBody(class="text-sm")
+                  tr
+                    td(colspan="5" class="p-6 text-center text-on-surface-variant") Chua co du lieu
+
+  script(defer src="/vendor/chart.umd.min.js")
+  script(defer src="/javascript/script.js")
